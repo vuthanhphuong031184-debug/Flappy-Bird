@@ -2,39 +2,194 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flappy Bird Deluxe</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Touhou: Fantasy Flight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="game-container">
-        <h1>🐤 FLAPPY BIRD</h1>
+  <div class="stars"></div>
 
-        <div class="score-board">
-            <span>Điểm: <b id="score">0</b></span>
-            <span>Kỷ lục: <b id="highScore">0</b></span>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">東</span>
+        <div>
+          <div class="brand-name">FANTASY FLIGHT</div>
+          <div class="brand-sub">A TOUHOU-INSPIRED ADVENTURE</div>
+        </div>
+      </div>
+      <div class="top-status">
+        <span class="status-dot"></span>
+        GENSOKYO ONLINE
+      </div>
+    </header>
+
+    <section id="menuScreen" class="screen menu-screen">
+      <div class="hero">
+        <div class="hero-kicker">幻想郷 · THE WORLD OF ILLUSIONS</div>
+        <h1>TOUHOU <span>FANTASY</span></h1>
+        <p class="hero-subtitle">Fly beyond the boundaries of Gensokyo.</p>
+        <div class="ornament">✦ ───── ❀ ───── ✦</div>
+      </div>
+
+      <div class="menu-grid">
+        <section class="panel character-panel">
+          <div class="section-heading">
+            <span class="heading-symbol">✧</span>
+            <div>
+              <h2>CHOOSE YOUR CHARACTER</h2>
+              <p>Chọn nhân vật đồng hành</p>
+            </div>
+          </div>
+
+          <div class="character-list">
+            <button class="character-card selected" data-skin="reimu">
+              <span class="character-icon reimu-icon">博</span>
+              <span class="character-info">
+                <b>REIMU</b>
+                <small>Hakurei Shrine Maiden</small>
+              </span>
+              <span class="check">✦</span>
+            </button>
+
+            <button class="character-card" data-skin="marisa">
+              <span class="character-icon marisa-icon">魔</span>
+              <span class="character-info">
+                <b>MARISA</b>
+                <small>Ordinary Magician</small>
+              </span>
+              <span class="check">✦</span>
+            </button>
+
+            <button class="character-card" data-skin="sakuya">
+              <span class="character-icon sakuya-icon">咲</span>
+              <span class="character-info">
+                <b>SAKUYA</b>
+                <small>Perfect and Elegant Maid</small>
+              </span>
+              <span class="check">✦</span>
+            </button>
+
+            <button class="character-card" data-skin="youmu">
+              <span class="character-icon youmu-icon">魂</span>
+              <span class="character-info">
+                <b>YOUMU</b>
+                <small>Half-Human Half-Phantom</small>
+              </span>
+              <span class="check">✦</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel theme-panel">
+          <div class="section-heading">
+            <span class="heading-symbol">❀</span>
+            <div>
+              <h2>SELECT YOUR WORLD</h2>
+              <p>Chọn vùng đất muốn khám phá</p>
+            </div>
+          </div>
+
+          <div class="theme-list">
+            <button class="theme-card theme-hakurei selected" data-theme="hakurei">
+              <span class="theme-art">⛩</span>
+              <span class="theme-info">
+                <b>HAKUREI SHRINE</b>
+                <small>Đền Hakurei · Cherry Blossom</small>
+              </span>
+              <span class="theme-check">✓</span>
+            </button>
+
+            <button class="theme-card theme-forest" data-theme="forest">
+              <span class="theme-art">✧</span>
+              <span class="theme-info">
+                <b>MAGIC FOREST</b>
+                <small>Rừng Ma Thuật · Mystic Night</small>
+              </span>
+              <span class="theme-check">✓</span>
+            </button>
+
+            <button class="theme-card theme-scarlet" data-theme="scarlet">
+              <span class="theme-art">♜</span>
+              <span class="theme-info">
+                <b>SCARLET MANSION</b>
+                <small>Hồng Ma Quán · Crimson Moon</small>
+              </span>
+              <span class="theme-check">✓</span>
+            </button>
+          </div>
+
+          <div class="record-box">
+            <span>PERSONAL BEST</span>
+            <strong id="menuHighScore">0</strong>
+            <small>BEST SCORE</small>
+          </div>
+        </section>
+      </div>
+
+      <div class="menu-actions">
+        <button id="startBtn" class="primary-btn">
+          <span>▶</span> START ADVENTURE
+        </button>
+        <p>SPACE / CLICK / TAP TO FLY</p>
+      </div>
+
+      <footer class="footer">
+        <span>幻想郷 · GENSOKYO</span>
+        <span>TOUHOU-INSPIRED FAN PROJECT</span>
+        <span>VER 2.0</span>
+      </footer>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-heading">
+        <button id="backMenuBtn" class="small-btn">← MENU</button>
+        <div>
+          <h2>FANTASY FLIGHT</h2>
+          <p id="currentWorld">HAKUREI SHRINE</p>
+        </div>
+        <div class="game-character" id="currentCharacter">REIMU</div>
+      </div>
+
+      <div class="game-layout">
+        <div class="canvas-wrap">
+          <div class="score-strip">
+            <div><small>SCORE</small><strong id="score">0</strong></div>
+            <div><small>BEST</small><strong id="highScore">0</strong></div>
+          </div>
+          <canvas id="game" width="400" height="600"></canvas>
+          <div class="canvas-hint">SPACE · CLICK · TAP</div>
         </div>
 
-        <canvas id="game" width="400" height="600"></canvas>
+        <aside class="game-side">
+          <div class="panel side-panel">
+            <span class="side-label">CURRENT CHARACTER</span>
+            <div class="side-character" id="sideCharacter">博</div>
+            <h3 id="sideCharacterName">REIMU</h3>
+            <p>Gensokyo's shrine maiden</p>
+          </div>
 
-        <section class="controls">
-            <button id="startBtn">▶ Bắt đầu</button>
-            <button id="pauseBtn">Ⅱ Tạm dừng</button>
-            <button id="restartBtn">↻ Chơi lại</button>
-        </section>
+          <div class="panel side-panel">
+            <span class="side-label">GAME CONTROL</span>
+            <button id="pauseBtn" class="secondary-btn">Ⅱ PAUSE</button>
+            <button id="restartBtn" class="secondary-btn">↻ RESTART</button>
+          </div>
 
-        <section class="skins">
-            <h3>Chọn màu chim</h3>
-            <button data-skin="yellow">🟡</button>
-            <button data-skin="blue">🔵</button>
-            <button data-skin="red">🔴</button>
-            <button data-skin="pink">🩷</button>
-        </section>
+          <div class="panel side-panel tip-panel">
+            <span class="side-label">FLIGHT GUIDE</span>
+            <p>Nhấn SPACE hoặc chạm màn hình để bay lên.</p>
+            <p>Tránh các chướng ngại vật và cố gắng đạt điểm cao nhất!</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-        <p>SPACE / Click / Chạm màn hình để bay</p>
-    </main>
-
-    <script src="game.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
+
