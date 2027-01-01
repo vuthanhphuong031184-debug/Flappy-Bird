@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird Deluxe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-container">
+        <h1>🐤 FLAPPY BIRD</h1>
+
+        <div class="score-board">
+            <span>Điểm: <b id="score">0</b></span>
+            <span>Kỷ lục: <b id="highScore">0</b></span>
+        </div>
+
+        <canvas id="game" width="400" height="600"></canvas>
+
+        <section class="controls">
+            <button id="startBtn">▶ Bắt đầu</button>
+            <button id="pauseBtn">Ⅱ Tạm dừng</button>
+            <button id="restartBtn">↻ Chơi lại</button>
+        </section>
+
+        <section class="skins">
+            <h3>Chọn màu chim</h3>
+            <button data-skin="yellow">🟡</button>
+            <button data-skin="blue">🔵</button>
+            <button data-skin="red">🔴</button>
+            <button data-skin="pink">🩷</button>
+        </section>
+
+        <p>SPACE / Click / Chạm màn hình để bay</p>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
