@@ -211,12 +211,8 @@ function pause() {
 
 document.getElementById("pauseBtn").addEventListener("click", pause);
 
-document.getElementById("
+
 document.getElementById("restartBtn").addEventListener("click", () => {
-  reset();
-  state = "ready";
-});
-").addEventListener("click", () => {
   reset();
   state = "ready";
 });
